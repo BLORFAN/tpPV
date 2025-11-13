@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Photovoltaïque - Tinkercad</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --dark: #34495e;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--primary);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 8px;
+            margin: 25px 0 15px;
+            transition: all 0.3s ease;
+        }
+        
+        h2:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        h3 {
+            color: var(--dark);
+            margin: 20px 0 10px;
+        }
+        
+        .student-login {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .login-form label {
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .login-form select, .login-form input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .login-form select:focus, .login-form input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        .student-info {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent);
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border: 1px dashed #ddd;
+            margin: 15px 0;
+        }
+        
+        .content-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .content-section:hover {
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+        
+        .code-block {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+            transition: all 0.3s ease;
+        }
+        
+        .code-block:hover {
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .question {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .question:hover {
+            background-color: #e8f4fc;
+            border-left-color: var(--accent);
+        }
+        
+        .answer-box {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .answer-box:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        .answer-box.error {
+            border-color: #e74c3c;
+            background-color: #fdf2f2;
+        }
+        
+        .answer-box.correct {
+            border-color: #27ae60;
+            background-color: #f0f9f4;
+        }
+        
+        .answer-box.partial {
+            border-color: #f39c12;
+            background-color: #fef9e7;
+        }
+        
+        .button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+        
+        .button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .button-accent {
+            background-color: var(--accent);
+        }
+        
+        .button-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        .button-success {
+            background-color: var(--success);
+        }
+        
+        .button-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .button-warning {
+            background-color: var(--warning);
+        }
+        
+        .button-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .button-info {
+            background-color: #17a2b8;
+        }
+        
+        .button-info:hover {
+            background-color: #138496;
+        }
+        
+        .result-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .diagram {
+            text-align: center;
+            margin: 25px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .diagram:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .diagram img {
+            max-width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--dark);
+            font-style: italic;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .teacher-section {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .grade-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #e8f4fc;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .grades-table th, .grades-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .grades-table th {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .grades-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .grades-table tr:hover {
+            background-color: #e8f4fc;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+        }
+        
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .error-feedback {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .correct-feedback {
+            color: #27ae60;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .question-result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .question-correct {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .question-incorrect {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .question-partial {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        
+        .feedback-icon {
+            display: inline-block;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        
+        .semantic-note {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .correct-answer {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .show-answers-section {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-radius: 8px;
+            border: 1px solid #bbdefb;
+        }
+        
+        .answer-comparison {
+            display: flex;
+            margin: 10px 0;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .user-answer, .correct-answer-box {
+            flex: 1;
+            padding: 10px;
+        }
+        
+        .user-answer {
+            background-color: #f5f5f5;
+            border-right: 1px solid #e0e0e0;
+        }
+        
+        .correct-answer-box {
+            background-color: #f1f8e9;
+        }
+        
+        .comparison-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .score-display {
+            font-weight: bold;
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .score-perfect {
+            color: #27ae60;
+        }
+        
+        .score-partial {
+            color: #f39c12;
+        }
+        
+        .score-low {
+            color: #e74c3c;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-perfect {
+            background-color: #27ae60;
+        }
+        
+        .progress-partial {
+            background-color: #f39c12;
+        }
+        
+        .progress-low {
+            background-color: #e74c3c;
+        }
+        
+        .placeholder-image {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            border: 2px dashed #ccc;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TP Tinkercad - Mesure de Paramètres Photovoltaïques</h1>
+            <p>Étude d'un panneau photovoltaïque : tension, courant et puissance</p>
+        </header>
+        
+        <div class="student-login" id="login-section">
+            <h2>Connexion Élève</h2>
+            <div class="login-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student-select">Sélectionnez votre nom :</label>
+                        <select id="student-select" class="answer-box">
+                            <option value="">-- Choisissez votre nom --</option>
+                            <option value="1013">ARBOGAST Nathan</option>
+                            <option value="1014">BAUER Kylian</option>
+                            <option value="1015">EBEL Kévin</option>
+                            <option value="1016">EHRETSMANN Martin</option>
+                            <option value="1017">FISCHER Louis</option>
+                            <option value="1018">MUNDSCHA Yaniss</option>
+                            <option value="1019">NGAN Jonathan</option>
+                            <option value="1020">NIEDERST Edouard</option>
+                            <option value="1021">OBERLE Baptiste</option>
+                            <option value="1022">PIERRE Augustin</option>
+                            <option value="1023">SCHWETTERLÉ Léopold</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-code-input">Entrez votre code secret :</label>
+                        <input type="password" id="student-code-input" class="answer-box" placeholder="Votre code secret">
+                    </div>
+                </div>
+                <button class="button" id="login-button">Se connecter</button>
+            </div>
+            <div id="login-error" class="result-box error hidden">
+                Nom ou code incorrect. Veuillez réessayer.
+            </div>
+        </div>
+        
+        <div id="student-info" class="student-login hidden">
+            <h2>Élève connecté</h2>
+            <div id="student-name" class="student-info"></div>
+            <button class="button button-warning" id="logout-button">Se déconnecter</button>
+        </div>
+        
+        <div id="tp-content" class="hidden">
+            <div class="content-section">
+                <h2>Objectif du TP</h2>
+                <p>Créer un montage sur Tinkercad pour mesurer et afficher la tension, le courant et la puissance d'un panneau photovoltaïque.</p>
+                
+                <div class="question">
+                    <h3>Question 1</h3>
+                    <p>Quel est l'objectif principal de ce TP ?</p>
+                    <input type="text" class="answer-box" id="q1" placeholder="Votre réponse...">
+                    <div class="error-feedback" id="error-q1"></div>
+                    <div class="question-result" id="result-q1"></div>
+                    <div class="semantic-note">Note: L'évaluation se base sur le sens de votre réponse, pas sur la formulation exacte.</div>
+                    <div class="correct-answer hidden" id="correct-q1">
+                        <strong>Réponse attendue :</strong> Créer un montage pour mesurer et afficher la tension, le courant et la puissance d'un panneau photovoltaïque.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>Composants nécessaires</h2>
+                <ul>
+                    <li>Arduino Uno</li>
+                    <li>Panneau photovoltaïque (5V, 50mA)</li>
+                    <li>Résistance de shunt 10Ω</li>
+                    <li>Écran LCD 16x2 avec interface I2C</li>
+                    <li>Module I2C pour LCD</li>
+                    <li>Breadboard</li>
+                    <li>Fils de connexion</li>
+                </ul>
+                
+                <div class="question">
+                    <h3>Question 2</h3>
+                    <p>Quel est le rôle de la résistance de shunt dans ce montage ?</p>
+                    <input type="text" class="answer-box" id="q2" placeholder="Votre réponse...">
+                    <div class="error-feedback" id="error-q2"></div>
+                    <div class="question-result" id="result-q2"></div>
+                    <div class="semantic-note">Note: L'évaluation se base sur le sens de votre réponse, pas sur la formulation exacte.</div>
+                    <div class="correct-answer hidden" id="correct-q2">
+                        <strong>Réponse attendue :</strong> Mesurer le courant en convertissant le courant en tension à l'aide d'une résistance shunt.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>Schéma de câblage</h2>
+                <div class="diagram">
+                    <p><strong>Représentation schématique du montage :</strong></p>
+                    
+                    <!-- Image du schéma de câblage -->
+                    <div class="placeholder-image">
+                        <img src="images/TPpv.png" alt="Schéma de câblage du montage photovoltaïque" style="max-width: 50%; border-radius: 5px;">
+                    </div>
+                    
+                    <div class="code-block">
+Panneau photovoltaïque
+    (+) ---> A0 (tension)
+    (+) ---> 5V via résistance shunt 10Ω
+    (-) ---> GND
+
+Résistance shunt
+    Côté panneau ---> A1 (courant)
+    Côté GND ---> GND
+
+LCD I2C
+    SDA ---> A4
+    SCL ---> A5
+    VCC ---> 5V
+    GND ---> GND
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>Question 3</h3>
+                    <p>Sur quelle broche de l'Arduino est connectée la mesure de tension ?</p>
+                    <input type="text" class="answer-box" id="q3" placeholder="Votre réponse...">
+                    <div class="error-feedback" id="error-q3"></div>
+                    <div class="question-result" id="result-q3"></div>
+                    <div class="correct-answer hidden" id="correct-q3">
+                        <strong>Réponse attendue :</strong> A0
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>Code Arduino (C++)</h2>
+                <div class="code-block">
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+// Initialisation LCD I2C
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// Broches analogiques
+const int pinTension = A0;
+const int pinCourant = A1;
+
+// Résistance shunt
+const float R_shunt = 10.0;
+
+// Variables de mesure
+float tension = 0;
+float courant = 0;
+float puissance = 0;
+
+void setup() {
+  // Initialisation LCD
+  lcd.init();
+  lcd.backlight();
+  lcd.clear();
+  
+  // Configuration broches analogiques
+  pinMode(pinTension, INPUT);
+  pinMode(pinCourant, INPUT);
+  
+  // Message d'accueil
+  lcd.setCursor(0, 0);
+  lcd.print("Systeme PV");
+  lcd.setCursor(0, 1);
+  lcd.print("Initialisation...");
+  delay(2000);
+}
+
+void loop() {
+  // Lecture tension (0-5V -> 0-1023)
+  int valeurTension = analogRead(pinTension);
+  tension = (valeurTension * 5.0) / 1023.0;
+  
+  // Lecture courant via shunt
+  int valeurCourant = analogRead(pinCourant);
+  float tensionShunt = (valeurCourant * 5.0) / 1023.0;
+  courant = tensionShunt / R_shunt;
+  
+  // Calcul puissance
+  puissance = tension * courant;
+  
+  // Affichage sur LCD
+  afficherMesures();
+  
+  delay(1000);
+}
+
+void afficherMesures() {
+  lcd.clear();
+  
+  // Ligne 1: Tension et Courant
+  lcd.setCursor(0, 0);
+  lcd.print("U:");
+  lcd.print(tension, 2);
+  lcd.print("V");
+  
+  lcd.setCursor(9, 0);
+  lcd.print("I:");
+  lcd.print(courant * 1000, 0); // Affichage en mA
+  lcd.print("mA");
+  
+  // Ligne 2: Puissance
+  lcd.setCursor(0, 1);
+  lcd.print("P:");
+  lcd.print(puissance * 1000, 0); // Affichage en mW
+  lcd.print("mW");
+}
+                </div>
+                
+                <div class="question">
+                    <h3>Question 4</h3>
+                    <p>Expliquez comment est calculée la puissance dans le code.</p>
+                    <input type="text" class="answer-box" id="q4" placeholder="Votre réponse...">
+                    <div class="error-feedback" id="error-q4"></div>
+                    <div class="question-result" id="result-q4"></div>
+                    <div class="semantic-note">Note: L'évaluation se base sur le sens de votre réponse, pas sur la formulation exacte.</div>
+                    <div class="correct-answer hidden" id="correct-q4">
+                        <strong>Réponse attendue :</strong> La puissance est calculée en multipliant la tension par le courant (P = U × I).
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>Version Scratch (pseudo-code)</h2>
+                <div class="code-block">
+Quand le drapeau vert est cliqué
+répéter indéfiniment
+  mettre tension à (valeur analogique A0) × 5 ÷ 1023
+  mettre tensionShunt à (valeur analogique A1) × 5 ÷ 1023
+  mettre courant à tensionShunt ÷ 10
+  mettre puissance à tension × courant
+  afficher sur LCD: "U:[tension]V I:[courant×1000]mA"
+  afficher sur LCD: "P:[puissance×1000]mW"
+  attendre 1 seconde
+                </div>
+                
+                <div class="question">
+                    <h3>Question 5</h3>
+                    <p>Quelle est la valeur de la résistance shunt dans le pseudo-code Scratch ?</p>
+                    <input type="text" class="answer-box" id="q5" placeholder="Votre réponse...">
+                    <div class="error-feedback" id="error-q5"></div>
+                    <div class="question-result" id="result-q5"></div>
+                    <div class="correct-answer hidden" id="correct-q5">
+                        <strong>Réponse attendue :</strong> 10 Ω
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>Procédure expérimentale</h2>
+                <ol>
+                    <li>Monter le circuit selon le schéma</li>
+                    <li>Téléverser le code sur l'Arduino</li>
+                    <li>Exposer le panneau photovoltaïque à une source lumineuse</li>
+                    <li>Observer les valeurs affichées sur l'écran LCD</li>
+                    <li>Varier l'intensité lumineuse et noter les changements</li>
+                </ol>
+                
+                <div class="question">
+                    <h3>Question 6</h3>
+                    <p>Que se passe-t-il lorsqu'on diminue l'intensité lumineuse sur le panneau ?</p>
+                    <input type="text" class="answer-box" id="q6" placeholder="Votre réponse...">
+                    <div class="error-feedback" id="error-q6"></div>
+                    <div class="question-result" id="result-q6"></div>
+                    <div class="semantic-note">Note: L'évaluation se base sur le sens de votre réponse, pas sur la formulation exacte.</div>
+                    <div class="correct-answer hidden" id="correct-q6">
+                        <strong>Réponse attendue :</strong> Le courant et la puissance diminuent lorsque l'intensité lumineuse baisse.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>Résultats attendus</h2>
+                <ul>
+                    <li>La tension doit être d'environ <span class="highlight">5V</span> en plein ensoleillement</li>
+                    <li>Le courant doit varier avec l'intensité lumineuse</li>
+                    <li>La puissance doit être le produit <span class="highlight">tension × courant</span></li>
+                </ul>
+                
+                <div class="question">
+                    <h3>Question 7</h3>
+                    <p>Si la tension mesurée est de 4.8V et le courant de 45mA, quelle est la puissance en mW ?</p>
+                    <input type="text" class="answer-box" id="q7" placeholder="Votre réponse...">
+                    <div class="error-feedback" id="error-q7"></div>
+                    <div class="question-result" id="result-q7"></div>
+                    <div class="correct-answer hidden" id="correct-q7">
+                        <strong>Réponse attendue :</strong> 216 mW (4.8V × 0.045A = 0.216W = 216mW)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>Soumission des réponses</h2>
+                <p>Une fois que vous avez répondu à toutes les questions, cliquez sur le bouton ci-dessous pour soumettre vos réponses.</p>
+                <button class="button button-success" id="submit-answers">Soumettre mes réponses</button>
+                <button class="button button-info" id="show-answers">Voir les bonnes réponses</button>
+                <div id="submission-result" class="result-box hidden"></div>
+                <div id="detailed-results" class="hidden"></div>
+                
+                <div class="show-answers-section hidden" id="answers-section">
+                    <h3>Réponses attendues</h3>
+                    <p>Voici les réponses attendues pour chaque question. Notez que l'évaluation se base sur le sens de votre réponse, pas sur la formulation exacte.</p>
+                    
+                    <div class="answer-comparison">
+                        <div class="user-answer">
+                            <div class="comparison-title">Votre réponse à la question 1:</div>
+                            <div id="user-answer-q1">-</div>
+                        </div>
+                        <div class="correct-answer-box">
+                            <div class="comparison-title">Réponse attendue:</div>
+                            <div>Créer un montage pour mesurer et afficher la tension, le courant et la puissance d'un panneau photovoltaïque.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-comparison">
+                        <div class="user-answer">
+                            <div class="comparison-title">Votre réponse à la question 2:</div>
+                            <div id="user-answer-q2">-</div>
+                        </div>
+                        <div class="correct-answer-box">
+                            <div class="comparison-title">Réponse attendue:</div>
+                            <div>Mesurer le courant en convertissant le courant en tension à l'aide d'une résistance shunt.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-comparison">
+                        <div class="user-answer">
+                            <div class="comparison-title">Votre réponse à la question 3:</div>
+                            <div id="user-answer-q3">-</div>
+                        </div>
+                        <div class="correct-answer-box">
+                            <div class="comparison-title">Réponse attendue:</div>
+                            <div>A0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-comparison">
+                        <div class="user-answer">
+                            <div class="comparison-title">Votre réponse à la question 4:</div>
+                            <div id="user-answer-q4">-</div>
+                        </div>
+                        <div class="correct-answer-box">
+                            <div class="comparison-title">Réponse attendue:</div>
+                            <div>La puissance est calculée en multipliant la tension par le courant (P = U × I).</div>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-comparison">
+                        <div class="user-answer">
+                            <div class="comparison-title">Votre réponse à la question 5:</div>
+                            <div id="user-answer-q5">-</div>
+                        </div>
+                        <div class="correct-answer-box">
+                            <div class="comparison-title">Réponse attendue:</div>
+                            <div>10 Ω</div>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-comparison">
+                        <div class="user-answer">
+                            <div class="comparison-title">Votre réponse à la question 6:</div>
+                            <div id="user-answer-q6">-</div>
+                        </div>
+                        <div class="correct-answer-box">
+                            <div class="comparison-title">Réponse attendue:</div>
+                            <div>Le courant et la puissance diminuent lorsque l'intensité lumineuse baisse.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-comparison">
+                        <div class="user-answer">
+                            <div class="comparison-title">Votre réponse à la question 7:</div>
+                            <div id="user-answer-q7">-</div>
+                        </div>
+                        <div class="correct-answer-box">
+                            <div class="comparison-title">Réponse attendue:</div>
+                            <div>216 mW (4.8V × 0.045A = 0.216W = 216mW)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="teacher-section">
+            <h2>Section Professeur</h2>
+            <p>Entrez le code d'autorisation pour accéder aux fonctionnalités professeur :</p>
+            <input type="password" class="answer-box" id="teacher-code" placeholder="Code professeur...">
+            <button class="button button-accent" id="verify-code">Vérifier le code</button>
+            
+            <div id="correction-section" class="hidden">
+                <h3>Tableau des Notes</h3>
+                <div id="grades-table-container"></div>
+                <button class="button button-success" id="view-grades">Afficher les notes</button>
+                <button class="button button-warning" id="reset-grades">Réinitialiser toutes les notes</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>TP réalisé par Dr.A.BLORFAN - STI2D Lycée ORT année 2025/2026</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Codes des élèves avec leurs noms
+            const studentCodes = {
+                "1013": "ARBOGAST Nathan",
+                "1014": "BAUER Kylian",
+                "1015": "EBEL Kévin",
+                "1016": "EHRETSMANN Martin",
+                "1017": "FISCHER Louis",
+                "1018": "MUNDSCHA Yaniss",
+                "1019": "NGAN Jonathan",
+                "1020": "NIEDERST Edouard",
+                "1021": "OBERLE Baptiste",
+                "1022": "PIERRE Augustin",
+                "1023": "SCHWETTERLÉ Léopold"
+            };
+            
+            // Réponses acceptables (basées sur le sens)
+            const acceptableAnswers = {
+                q1: [
+                    "mesurer tension courant puissance panneau photovoltaïque",
+                    "créer montage mesurer afficher tension courant puissance",
+                    "réaliser circuit mesure paramètres électriques panneau solaire",
+                    "mesurer et afficher tension courant puissance cellule photovoltaïque"
+                ],
+                q2: [
+                    "mesurer courant convertir courant tension",
+                    "shunt mesure courant résistance conversion",
+                    "résistance mesure courant tension shunt",
+                    "convertir courant tension avec résistance shunt"
+                ],
+                q3: [
+                    "a0", "A0", "analog0", "broche A0", "pin A0"
+                ],
+                q4: [
+                    "puissance tension multiplié courant",
+                    "puissance = tension * courant",
+                    "calcul puissance produit tension courant",
+                    "tension fois courant donne puissance"
+                ],
+                q5: [
+                    "10", "10 ohms", "10Ω", "dix", "10 ohm"
+                ],
+                q6: [
+                    "courant puissance diminuent",
+                    "intensité baisse puissance réduit",
+                    "courant baisse puissance diminue",
+                    "production électrique réduite"
+                ],
+                q7: [
+                    "216", "216.0", "216 mw", "216mw", "216 milliwatts"
+                ]
+            };
+            
+            // Mots-clés pour le calcul des scores partiels
+            const questionKeywords = {
+                q1: ["mesurer", "tension", "courant", "puissance", "panneau", "photovoltaïque", "afficher"],
+                q2: ["mesurer", "courant", "convertir", "tension", "résistance", "shunt"],
+                q4: ["puissance", "tension", "courant", "multiplier", "calculer", "produit"],
+                q6: ["courant", "puissance", "diminuer", "baisser", "intensité", "lumineuse"]
+            };
+            
+            // Poids des mots-clés pour chaque question
+            const keywordWeights = {
+                q1: {
+                    "mesurer": 0.15,
+                    "tension": 0.15,
+                    "courant": 0.15,
+                    "puissance": 0.15,
+                    "panneau": 0.1,
+                    "photovoltaïque": 0.1,
+                    "afficher": 0.1,
+                    "montage": 0.1
+                },
+                q2: {
+                    "mesurer": 0.2,
+                    "courant": 0.2,
+                    "convertir": 0.2,
+                    "tension": 0.2,
+                    "résistance": 0.1,
+                    "shunt": 0.1
+                },
+                q4: {
+                    "puissance": 0.2,
+                    "tension": 0.2,
+                    "courant": 0.2,
+                    "multiplier": 0.2,
+                    "calculer": 0.1,
+                    "produit": 0.1
+                },
+                q6: {
+                    "courant": 0.3,
+                    "puissance": 0.3,
+                    "diminuer": 0.2,
+                    "baisser": 0.1,
+                    "intensité": 0.1
+                }
+            };
+            
+            // Réponses idéales pour l'affichage
+            const idealAnswers = {
+                q1: "Créer un montage pour mesurer et afficher la tension, le courant et la puissance d'un panneau photovoltaïque",
+                q2: "Mesurer le courant en convertissant le courant en tension à l'aide d'une résistance shunt",
+                q3: "A0",
+                q4: "La puissance est calculée en multipliant la tension par le courant (P = U × I)",
+                q5: "10 Ω",
+                q6: "Le courant et la puissance diminuent lorsque l'intensité lumineuse baisse",
+                q7: "216 mW (4.8V × 0.045A = 0.216W = 216mW)"
+            };
+            
+            // Éléments DOM
+            const loginSection = document.getElementById('login-section');
+            const studentInfoSection = document.getElementById('student-info');
+            const studentNameDisplay = document.getElementById('student-name');
+            const studentSelect = document.getElementById('student-select');
+            const loginButton = document.getElementById('login-button');
+            const logoutButton = document.getElementById('logout-button');
+            const studentCodeInput = document.getElementById('student-code-input');
+            const loginError = document.getElementById('login-error');
+            const tpContent = document.getElementById('tp-content');
+            const submitButton = document.getElementById('submit-answers');
+            const showAnswersButton = document.getElementById('show-answers');
+            const submissionResult = document.getElementById('submission-result');
+            const detailedResults = document.getElementById('detailed-results');
+            const answersSection = document.getElementById('answers-section');
+            const verifyCodeButton = document.getElementById('verify-code');
+            const correctionSection = document.getElementById('correction-section');
+            const viewGradesButton = document.getElementById('view-grades');
+            const resetGradesButton = document.getElementById('reset-grades');
+            const gradesTableContainer = document.getElementById('grades-table-container');
+            
+            // Variables d'état
+            let currentStudentCode = null;
+            let currentStudentName = null;
+            
+            // Initialisation - vérifier si un élève est déjà connecté
+            checkExistingLogin();
+            
+            // Gestion de la connexion élève
+            loginButton.addEventListener('click', function() {
+                const selectedCode = studentSelect.value;
+                const enteredCode = studentCodeInput.value.trim();
+                
+                if (selectedCode && enteredCode === selectedCode) {
+                    // Connexion réussie
+                    currentStudentCode = selectedCode;
+                    currentStudentName = studentCodes[selectedCode];
+                    
+                    // Sauvegarder la connexion dans le localStorage
+                    localStorage.setItem('currentStudentCode', selectedCode);
+                    localStorage.setItem('currentStudentName', studentCodes[selectedCode]);
+                    
+                    // Mettre à jour l'interface
+                    studentNameDisplay.textContent = currentStudentName;
+                    loginSection.classList.add('hidden');
+                    studentInfoSection.classList.remove('hidden');
+                    tpContent.classList.remove('hidden');
+                    loginError.classList.add('hidden');
+                    
+                    // Charger les réponses sauvegardées
+                    loadSavedAnswers();
+                } else {
+                    // Code incorrect
+                    loginError.classList.remove('hidden');
+                }
+            });
+            
+            // Gestion de la déconnexion
+            logoutButton.addEventListener('click', function() {
+                localStorage.removeItem('currentStudentCode');
+                localStorage.removeItem('currentStudentName');
+                resetInterface();
+            });
+            
+            // Soumission des réponses
+            submitButton.addEventListener('click', function() {
+                if (!currentStudentCode) {
+                    alert("Veuillez d'abord vous connecter avec votre code élève.");
+                    return;
+                }
+                
+                // Réinitialiser l'affichage des erreurs
+                resetErrorDisplay();
+                
+                // Calculer le score
+                const { totalScore, results } = calculateScore();
+                const totalQuestions = Object.keys(acceptableAnswers).length;
+                const percentage = (totalScore / totalQuestions * 100).toFixed(1);
+                
+                // Afficher les erreurs détaillées
+                displayDetailedResults(results, totalScore, totalQuestions);
+                
+                // Sauvegarder les réponses et la note
+                saveAnswersAndGrade(totalScore, totalQuestions, percentage, results);
+                
+                // Afficher le résultat global
+                submissionResult.textContent = `Vos réponses ont été enregistrées! Note: ${totalScore.toFixed(2)}/${totalQuestions} (${percentage}%)`;
+                
+                // Déterminer la couleur en fonction du score
+                if (totalScore === totalQuestions) {
+                    submissionResult.className = 'result-box success';
+                } else if (totalScore >= totalQuestions * 0.7) {
+                    submissionResult.className = 'result-box success';
+                } else if (totalScore >= totalQuestions * 0.5) {
+                    submissionResult.className = 'result-box';
+                    submissionResult.style.backgroundColor = '#fff3cd';
+                    submissionResult.style.borderColor = '#ffeaa7';
+                    submissionResult.style.color = '#856404';
+                } else {
+                    submissionResult.className = 'result-box error';
+                }
+                submissionResult.classList.remove('hidden');
+                
+                // Afficher les bonnes réponses pour les questions incorrectes
+                showCorrectAnswers(results);
+            });
+            
+            // Affichage des bonnes réponses
+            showAnswersButton.addEventListener('click', function() {
+                // Remplir les réponses de l'utilisateur dans la section de comparaison
+                for (let i = 1; i <= 7; i++) {
+                    const userAnswer = document.getElementById(`q${i}`).value;
+                    document.getElementById(`user-answer-q${i}`).textContent = userAnswer || "-";
+                }
+                
+                // Afficher la section des réponses
+                answersSection.classList.remove('hidden');
+            });
+            
+            // Vérification du code professeur
+            verifyCodeButton.addEventListener('click', function() {
+                const code = document.getElementById('teacher-code').value;
+                if (code === 'STI2D2025') {
+                    correctionSection.classList.remove('hidden');
+                    loadGradesTable();
+                } else {
+                    alert('Code incorrect. Veuillez réessayer.');
+                }
+            });
+            
+            // Affichage des notes
+            viewGradesButton.addEventListener('click', function() {
+                loadGradesTable();
+            });
+            
+            // Réinitialisation des notes
+            resetGradesButton.addEventListener('click', function() {
+                if (confirm('Êtes-vous sûr de vouloir réinitialiser toutes les notes? Cette action est irréversible.')) {
+                    // Supprimer toutes les données de notes
+                    for (const code in studentCodes) {
+                        localStorage.removeItem(`answers_${code}`);
+                        localStorage.removeItem(`grade_${code}`);
+                        localStorage.removeItem(`results_${code}`);
+                    }
+                    loadGradesTable();
+                    alert('Toutes les notes ont été réinitialisées.');
+                }
+            });
+            
+            // Fonction pour vérifier si un élève est déjà connecté
+            function checkExistingLogin() {
+                const savedCode = localStorage.getItem('currentStudentCode');
+                const savedName = localStorage.getItem('currentStudentName');
+                
+                if (savedCode && studentCodes[savedCode]) {
+                    currentStudentCode = savedCode;
+                    currentStudentName = savedName;
+                    
+                    studentNameDisplay.textContent = currentStudentName;
+                    loginSection.classList.add('hidden');
+                    studentInfoSection.classList.remove('hidden');
+                    tpContent.classList.remove('hidden');
+                    
+                    loadSavedAnswers();
+                }
+            }
+            
+            // Fonction pour réinitialiser l'interface
+            function resetInterface() {
+                currentStudentCode = null;
+                currentStudentName = null;
+                
+                loginSection.classList.remove('hidden');
+                studentInfoSection.classList.add('hidden');
+                tpContent.classList.add('hidden');
+                studentSelect.value = '';
+                studentCodeInput.value = '';
+                loginError.classList.add('hidden');
+                submissionResult.classList.add('hidden');
+                detailedResults.classList.add('hidden');
+                answersSection.classList.add('hidden');
+                
+                // Réinitialiser les champs de réponse
+                for (let i = 1; i <= 7; i++) {
+                    document.getElementById(`q${i}`).value = '';
+                }
+                
+                // Réinitialiser l'affichage des erreurs
+                resetErrorDisplay();
+            }
+            
+            // Fonction pour réinitialiser l'affichage des erreurs
+            function resetErrorDisplay() {
+                for (let i = 1; i <= 7; i++) {
+                    const questionId = `q${i}`;
+                    const inputElement = document.getElementById(questionId);
+                    const errorElement = document.getElementById(`error-${questionId}`);
+                    const resultElement = document.getElementById(`result-${questionId}`);
+                    const correctElement = document.getElementById(`correct-${questionId}`);
+                    
+                    inputElement.classList.remove('error');
+                    inputElement.classList.remove('correct');
+                    inputElement.classList.remove('partial');
+                    errorElement.textContent = '';
+                    errorElement.style.display = 'none';
+                    resultElement.textContent = '';
+                    resultElement.className = 'question-result';
+                    resultElement.style.display = 'none';
+                    correctElement.classList.add('hidden');
+                }
+                
+                detailedResults.innerHTML = '';
+                detailedResults.classList.add('hidden');
+            }
+            
+            // Fonction pour charger les réponses sauvegardées
+            function loadSavedAnswers() {
+                if (!currentStudentCode) return;
+                
+                const savedAnswers = localStorage.getItem(`answers_${currentStudentCode}`);
+                if (savedAnswers) {
+                    const answers = JSON.parse(savedAnswers);
+                    for (let i = 1; i <= 7; i++) {
+                        const questionId = `q${i}`;
+                        if (answers[questionId]) {
+                            document.getElementById(questionId).value = answers[questionId];
+                        }
+                    }
+                }
+                
+                // Charger et afficher les résultats précédents si disponibles
+                const savedResults = localStorage.getItem(`results_${currentStudentCode}`);
+                if (savedResults) {
+                    const results = JSON.parse(savedResults);
+                    if (results.results) {
+                        displayDetailedResults(results.results, results.totalScore || 0, 7);
+                        showCorrectAnswers(results.results);
+                    }
+                }
+            }
+            
+            // Fonction pour sauvegarder les réponses et la note
+            function saveAnswersAndGrade(totalScore, total, percentage, results) {
+                if (!currentStudentCode) return;
+                
+                // Sauvegarder les réponses
+                const answers = {};
+                for (let i = 1; i <= 7; i++) {
+                    const questionId = `q${i}`;
+                    answers[questionId] = document.getElementById(questionId).value;
+                }
+                localStorage.setItem(`answers_${currentStudentCode}`, JSON.stringify(answers));
+                
+                // Sauvegarder la note
+                const grade = {
+                    score: totalScore,
+                    total: total,
+                    percentage: percentage,
+                    timestamp: new Date().toISOString()
+                };
+                localStorage.setItem(`grade_${currentStudentCode}`, JSON.stringify(grade));
+                
+                // Sauvegarder les résultats détaillés
+                const resultsWithTotal = {
+                    results: results,
+                    totalScore: totalScore
+                };
+                localStorage.setItem(`results_${currentStudentCode}`, JSON.stringify(resultsWithTotal));
+            }
+            
+            // Fonction pour normaliser le texte (enlever accents, ponctuation, etc.)
+            function normalizeText(text) {
+                return text
+                    .toLowerCase()
+                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // Enlever les accents
+                    .replace(/[^\w\s]/g, ' ') // Remplacer la ponctuation par des espaces
+                    .replace(/\s+/g, ' ') // Remplacer les espaces multiples par un seul
+                    .trim();
+            }
+            
+            // Fonction pour calculer le score partiel basé sur les mots-clés
+            function calculatePartialScore(questionId, userAnswer) {
+                const normalizedAnswer = normalizeText(userAnswer);
+                const keywords = questionKeywords[questionId];
+                const weights = keywordWeights[questionId];
+                
+                if (!keywords || !weights) return 0;
+                
+                let score = 0;
+                
+                // Vérifier chaque mot-clé
+                for (const keyword of keywords) {
+                    if (normalizedAnswer.includes(keyword)) {
+                        score += weights[keyword] || 0;
+                    }
+                }
+                
+                // Limiter le score à 1 (100%)
+                return Math.min(score, 1);
+            }
+            
+            // Fonction pour calculer le score total et les résultats détaillés
+            function calculateScore() {
+                let totalScore = 0;
+                const results = [];
+                
+                for (let i = 1; i <= 7; i++) {
+                    const questionId = `q${i}`;
+                    const userAnswer = document.getElementById(questionId).value.trim();
+                    const normalizedUserAnswer = normalizeText(userAnswer);
+                    
+                    let score = 0;
+                    let isCorrect = false;
+                    let isPartial = false;
+                    
+                    // Vérifier si la réponse correspond à l'une des réponses acceptables
+                    const acceptable = acceptableAnswers[questionId];
+                    let foundExactMatch = false;
+                    
+                    for (let j = 0; j < acceptable.length; j++) {
+                        if (normalizedUserAnswer === normalizeText(acceptable[j])) {
+                            foundExactMatch = true;
+                            break;
+                        }
+                    }
+                    
+                    if (foundExactMatch) {
+                        // Réponse exacte - score complet
+                        score = 1;
+                        isCorrect = true;
+                    } else if (userAnswer.length > 0) {
+                        // Réponse partielle - calculer le score basé sur les mots-clés
+                        score = calculatePartialScore(questionId, userAnswer);
+                        isPartial = score > 0;
+                    }
+                    
+                    totalScore += score;
+                    
+                    results.push({
+                        questionId: questionId,
+                        score: score,
+                        isCorrect: isCorrect,
+                        isPartial: isPartial,
+                        userAnswer: userAnswer,
+                        idealAnswer: idealAnswers[questionId]
+                    });
+                }
+                
+                return { totalScore, results };
+            }
+            
+            // Fonction pour afficher les résultats détaillés
+            function displayDetailedResults(results, totalScore, totalQuestions) {
+                let html = '<h3>Détail des résultats :</h3>';
+                
+                results.forEach(result => {
+                    const inputElement = document.getElementById(result.questionId);
+                    const errorElement = document.getElementById(`error-${result.questionId}`);
+                    const resultElement = document.getElementById(`result-${result.questionId}`);
+                    
+                    // Déterminer la classe CSS en fonction du score
+                    let scoreClass = 'score-low';
+                    let progressClass = 'progress-low';
+                    
+                    if (result.score === 1) {
+                        inputElement.classList.add('correct');
+                        resultElement.className = 'question-result question-correct';
+                        scoreClass = 'score-perfect';
+                        progressClass = 'progress-perfect';
+                        resultElement.textContent = '✓ Correct - Réponse complète';
+                    } else if (result.score >= 0.5) {
+                        inputElement.classList.add('partial');
+                        resultElement.className = 'question-result question-partial';
+                        scoreClass = 'score-partial';
+                        progressClass = 'progress-partial';
+                        resultElement.textContent = '⚠ Partiel - Réponse incomplète';
+                    } else if (result.score > 0) {
+                        inputElement.classList.add('partial');
+                        resultElement.className = 'question-result question-partial';
+                        scoreClass = 'score-partial';
+                        progressClass = 'progress-partial';
+                        resultElement.textContent = '⚠ Partiel - Quelques éléments corrects';
+                    } else {
+                        inputElement.classList.add('error');
+                        errorElement.textContent = 'Réponse incorrecte ou incomplète';
+                        errorElement.style.display = 'block';
+                        resultElement.className = 'question-result question-incorrect';
+                        resultElement.textContent = '✗ Incorrect - Réponse à revoir';
+                    }
+                    
+                    resultElement.style.display = 'block';
+                    
+                    // Ajouter au résumé détaillé
+                    html += `
+                        <div class="result-item">
+                            <div>Question ${result.questionId.substring(1)}: ${(result.score * 100).toFixed(0)}%</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill ${progressClass}" style="width: ${result.score * 100}%"></div>
+                            </div>
+                            <div class="score-display ${scoreClass}">Score: ${result.score.toFixed(2)}/1</div>
+                        </div>
+                    `;
+                });
+                
+                html += `<p><strong>Résultat global: ${totalScore.toFixed(2)}/${totalQuestions} (${(totalScore/totalQuestions*100).toFixed(1)}%)</strong></p>`;
+                detailedResults.innerHTML = html;
+                detailedResults.classList.remove('hidden');
+            }
+            
+            // Fonction pour afficher les bonnes réponses
+            function showCorrectAnswers(results) {
+                results.forEach(result => {
+                    const correctElement = document.getElementById(`correct-${result.questionId}`);
+                    if (result.score < 1) {
+                        correctElement.classList.remove('hidden');
+                    }
+                });
+            }
+            
+            // Fonction pour charger le tableau des notes
+            function loadGradesTable() {
+                let tableHTML = `
+                    <table class="grades-table">
+                        <thead>
+                            <tr>
+                                <th>Élève</th>
+                                <th>Code</th>
+                                <th>Note</th>
+                                <th>Pourcentage</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                let hasGrades = false;
+                
+                for (const code in studentCodes) {
+                    const gradeData = localStorage.getItem(`grade_${code}`);
+                    if (gradeData) {
+                        hasGrades = true;
+                        const grade = JSON.parse(gradeData);
+                        const date = new Date(grade.timestamp).toLocaleDateString('fr-FR');
+                        
+                        tableHTML += `
+                            <tr>
+                                <td>${studentCodes[code]}</td>
+                                <td>${code}</td>
+                                <td>${grade.score.toFixed(2)}/${grade.total}</td>
+                                <td>${grade.percentage}%</td>
+                                <td>${date}</td>
+                                <td>
+                                    <button class="button button-warning" onclick="resetStudentGrade('${code}')">Réinitialiser</button>
+                                </td>
+                            </tr>
+                        `;
+                    } else {
+                        tableHTML += `
+                            <tr>
+                                <td>${studentCodes[code]}</td>
+                                <td>${code}</td>
+                                <td colspan="3" style="text-align: center;">Aucune note enregistrée</td>
+                                <td></td>
+                            </tr>
+                        `;
+                    }
+                }
+                
+                tableHTML += `
+                        </tbody>
+                    </table>
+                `;
+                
+                if (!hasGrades) {
+                    tableHTML = '<p>Aucune note enregistrée pour le moment.</p>';
+                }
+                
+                gradesTableContainer.innerHTML = tableHTML;
+            }
+            
+            // Fonction pour réinitialiser la note d'un élève (accessible globalement)
+            window.resetStudentGrade = function(code) {
+                if (confirm(`Êtes-vous sûr de vouloir réinitialiser la note de ${studentCodes[code]}?`)) {
+                    localStorage.removeItem(`answers_${code}`);
+                    localStorage.removeItem(`grade_${code}`);
+                    localStorage.removeItem(`results_${code}`);
+                    loadGradesTable();
+                    alert(`La note de ${studentCodes[code]} a été réinitialisée.`);
+                }
+            };
+            
+            // Permettre la soumission avec la touche Entrée
+            studentCodeInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginButton.click();
+                }
+            });
+            
+            // Sauvegarder automatiquement les réponses lors de la frappe
+            for (let i = 1; i <= 7; i++) {
+                const questionInput = document.getElementById(`q${i}`);
+                if (questionInput) {
+                    questionInput.addEventListener('input', function() {
+                        if (currentStudentCode) {
+                            const answers = {};
+                            for (let j = 1; j <= 7; j++) {
+                                const questionId = `q${j}`;
+                                const inputElement = document.getElementById(questionId);
+                                if (inputElement) {
+                                    answers[questionId] = inputElement.value;
+                                }
+                            }
+                            localStorage.setItem(`answers_${currentStudentCode}`, JSON.stringify(answers));
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+
+<!-- BEGIN ANTI-CHEAT PROTECTIONS -->
+<style>
+/* Prevent selection of non-form elements, but allow inputs, selects and textareas */
+body, .container, header, .content-section, .teacher-section, footer {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+}
+/* Allow selecting and interacting with form controls */
+input, textarea, select, .answer-box {
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    user-select: text !important;
+}
+
+/* Hide content when printing to discourage printing */
+@media print {
+    body * { display: none !important; }
+    #print-blocked-note { display: block !important; }
+}
+#print-blocked-note {
+    display:none;
+    text-align:center;
+    padding:30px;
+    font-size:1.2rem;
+    color:#c0392b;
+}
+.watermark {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+    opacity: 0.06;
+    font-size: 48px;
+    transform: rotate(-30deg);
+    pointer-events: none;
+    z-index: 9999;
+}
+</style>
+
+<div id="print-blocked-note">L'impression est désactivée pendant l'examen.</div>
+<div class="watermark">EXAMEN - PROTÉGÉ</div>
+
+<script>
+(function() {
+    // If exam already stopped, show interruption message
+    if (localStorage.getItem('examStopped') === 'true') {
+        document.documentElement.innerHTML = '';
+        document.write('<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;background:#fff;"><div style="max-width:720px;text-align:center;"><h1 style="color:#c0392b">🚫 Triche détectée</h1><p>Votre session a été interrompue car une règle d'examen a été enfreinte.</p><p><strong>Note attribuée :</strong> <span style="font-size:2rem;color:#c0392b">0/20</span></p></div></div>');
+        document.close();
+        return;
+    }
+
+    // Helper to stop exam
+    function stopExam(reason) {
+        try {
+            localStorage.setItem('examStopped', 'true');
+            // Optionally log reason (could be extended to send to server)
+            localStorage.setItem('examStopReason', reason || 'détection');
+        } catch (e) {}
+        // Replace page content with interruption message
+        document.documentElement.innerHTML = '';
+        document.write('<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;background:#fff;"><div style="max-width:720px;text-align:center;"><h1 style="color:#c0392b">🚫 Triche détectée</h1><p>Votre session a été interrompue.</p><p><strong>Raison :</strong> ' + (reason||'Violation des règles') + '</p><p><strong>Note attribuée :</strong> <span style="font-size:2rem;color:#c0392b">0/20</span></p></div></div>');
+        document.close();
+    }
+
+    // Disable right-click context menu
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+
+    // Disable common copy/paste/cut/select keyboard combos and printing/dev tools
+    window.addEventListener('keydown', function(e) {
+        // Block Ctrl/Command + C, V, X, P, S, U
+        if ((e.ctrlKey || e.metaKey) && ['c','v','x','p','s','u'].indexOf((e.key||'').toLowerCase()) !== -1) {
+            e.preventDefault();
+            return;
+        }
+        // Block F12
+        if (e.key === 'F12') { e.preventDefault(); return; }
+        // Block Ctrl+Shift+I / Ctrl+Shift+J (DevTools)
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key.toLowerCase() === 'i' || e.key.toLowerCase() === 'j')) {
+            e.preventDefault();
+            stopExam('Ouverture des outils de développement détectée');
+            return;
+        }
+    }, true);
+
+    // Detect PrintScreen key (best-effort)
+    window.addEventListener('keyup', function(e) {
+        if (e.key === 'PrintScreen') {
+            try {
+                // attempt to clear clipboard (may require permission)
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText('');
+                }
+            } catch (err) {}
+            stopExam('Capture d\\u00E9cran (PrintScreen) détect\u00E9e');
+        }
+    }, true);
+
+    // Detect visibility change (tab change / minimized)
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            stopExam('Changement d\\u2019onglet ou réduction de la fenêtre détect\u00E9');
+        }
+    });
+
+    // Detect window blur (loss of focus)
+    window.addEventListener('blur', function() {
+        // small timeout to avoid false positives when interacting with system dialogs
+        setTimeout(function() {
+            if (document.hasFocus && !document.hasFocus()) {
+                stopExam('Perte de focus de la fenêtre détect\u00E9e');
+            }
+        }, 200);
+    });
+
+    // Try to detect if developer tools are opened by measuring window dimensions (heuristic)
+    var prevOuterWidth = window.outerWidth;
+    var prevOuterHeight = window.outerHeight;
+    setInterval(function() {
+        try {
+            // If outer size changes significantly (typical when devtools open), trigger
+            if (Math.abs(window.outerWidth - prevOuterWidth) > 100 || Math.abs(window.outerHeight - prevOuterHeight) > 100) {
+                stopExam('Outils de d\u00E9veloppement ou redimensionnement suspect detect\u00E9');
+            }
+            prevOuterWidth = window.outerWidth;
+            prevOuterHeight = window.outerHeight;
+        } catch (e) {}
+    }, 1000);
+
+    // Prevent print via window.print calls
+    window.print = function() { stopExam('Tentative d\\u2019impression detect\u00E9e'); };
+
+    // Disable drag and drop that could leak content
+    window.addEventListener('dragstart', function(e) { e.preventDefault(); });
+
+    // Warn on beforeunload (navigation away) and stop exam
+    window.addEventListener('beforeunload', function (e) {
+        // If exam not already stopped, mark as stopped
+        if (localStorage.getItem('examStopped') !== 'true') {
+            localStorage.setItem('examStopped', 'true');
+            localStorage.setItem('examStopReason', 'Navigation hors de la page');
+        }
+        // Minimal message
+        (e || window.event).returnValue = '';
+        return '';
+    });
+
+    // Small helper: ensure inputs remain selectable for answer typing (re-allow pointer events)
+    var inputs = document.querySelectorAll('input, textarea, select, button');
+    for (var i=0;i<inputs.length;i++){
+        inputs[i].style.pointerEvents = 'auto';
+    }
+
+    // Accessibility: focus first input if available
+    window.addEventListener('load', function() {
+        var el = document.querySelector('input, select, textarea');
+        if (el) el.focus();
+    });
+})();
+</script>
+<!-- END ANTI-CHEAT PROTECTIONS -->
+
+</body>
+</html>
